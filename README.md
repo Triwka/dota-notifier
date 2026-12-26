@@ -51,10 +51,20 @@ No memory reading. No injection. No overlays. Just public Windows APIs.
 - Internet access to ntfy.sh (or your own ntfy server)
 - The ntfy app on your phone (Android / iOS), subscribe to your topic
 
-## Quick start
+Русская инструкция: [README.ru.md](README.ru.md)
+
+## Easiest install (one click)
+
+1. Download the repo as ZIP (Code -> Download ZIP) and unpack it to a permanent folder, e.g. `C:\DotaNotifier`.
+2. Double-click **`install.bat`**. It finds (or installs via winget) Python 3.9+, installs Pillow, generates a secret ntfy topic and sends a test push, enables autostart, and starts the tool in the background. The topic is copied to your clipboard.
+3. On your phone install the free **ntfy** app and subscribe to that topic.
+
+Options for `install.ps1`: `-Topic name`, `-NoAutostart`, `-NoStart`, `-SkipPip`.
+
+## Quick start (manual)
 
 ```powershell
-git clone <this repo> dota-notifier
+git clone https://github.com/Triwka/dota-notifier
 cd dota-notifier
 
 pip install pillow
@@ -213,7 +223,9 @@ python dota_notifier.py --max-setup <token>        # then message the bot
 dota_notifier.py   single-file app (stdlib + Pillow for JPEG)
 config.json        created on first run (topics, points, options)
 start.bat          background launch with pythonw
-install.ps1        one-shot setup helper (deps, ntfy topic, autostart, test)
+install.bat        double-click installer (runs install.ps1)
+install.ps1        one-shot setup (Python, deps, ntfy topic, autostart, start)
+README.ru.md       Russian guide
 requirements.txt   pillow
 README.md          this file
 ```
